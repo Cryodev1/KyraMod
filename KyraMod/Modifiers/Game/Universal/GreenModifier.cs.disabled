@@ -1,0 +1,63 @@
+﻿using KyraMod.Assets;
+using KyraMod.Options;
+using MiraAPI.GameOptions;
+using MiraAPI.Translation;
+using MiraAPI.Utilities.Assets;
+using System;
+using System.Collections.Generic;
+using TownOfUs.Assets;
+using TownOfUs.Modules.Wiki;
+using TownOfUs.Options.Modifiers;
+using TownOfUs.Options.Modifiers.Universal;
+using TownOfUs.Utilities;
+using TownOfUs.Utilities.Appearances;
+using UnityEngine;
+
+namespace TownOfUs.Modifiers.Game.Universal;
+
+public sealed class GreenModifier : UniversalGameModifier, IWikiDiscoverable, IVisualAppearance
+{
+    public override ModifierUiConfiguration Configuration => new(
+        new Color32(0, 255, 0, 255),
+        TmpSpriteUtils.CreateSpriteAsset(KyraAssets.GreenIcon,
+            "KyraMod.Modifier.Universal.Green", 1.45f));
+    
+    //public override string IdPart => "Green";
+    public override string ModifierName => "Green";
+    public override LoadableAsset<Sprite> ModifierIcon => KyraAssets.GreenIcon;
+
+    //public override ModifierFaction FactionType => ModifierFaction.UniversalVisibility;
+    public override Color FreeplayFileColor => new Color32(0, 255, 0, 255);
+
+    private static GameObject greenOverlay;
+
+    public VisualAppearance GetVisualAppearance()
+    {
+        var appearance = Player.GetDefaultAppearance();
+        appearance.Speed = OptionGroupSingleton<GiantOptions>.Instance.GiantSpeed;
+        appearance.Size = new Vector3(1f, 1f, 1f);
+        return appearance;
+    }
+
+    public override string GetDescription()
+    {
+        return MiraLocaleManager.Get($"KyraMod.Modifiers.Green.TabDescription");
+    }
+
+    public string GetAdvancedDescription()
+    {
+        return MiraLocaleManager.Get($"KyraMod.Modifiers.Green.WikiDescription");
+    }
+
+    public List<CustomButtonWikiDescription> Abilities { get; } = [];
+
+    public override int GetAssignmentChance()
+    {
+        return OptionGroupSingleton<KyraUniversalModifierOptions>.Instance.GreenChance;
+    }
+
+    public override int GetAmountPerGame()
+    {
+        return OptionGroupSingleton<KyraUniversalModifierOptions>.Instance.GreenAmount;
+    }
+}

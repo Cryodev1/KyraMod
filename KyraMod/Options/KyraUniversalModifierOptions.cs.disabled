@@ -1,0 +1,56 @@
+﻿using MiraAPI.GameOptions.Attributes;
+using MiraAPI.GameOptions;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using TownOfUs.Roles.Crewmate;
+using TownOfUs.Modifiers.Game.Universal;
+using MiraAPI.Utilities;
+using TownOfUs.Assets;
+using TownOfUs.Options;
+using TownOfUs;
+using TownOfUs.Options.Modifiers;
+using MiraAPI.Translation;
+using UnityEngine;
+using KyraMod.Assets;
+
+namespace KyraMod.Options;
+public class KyraUniversalModifierOptions : AbstractOptionGroup<GreenModifier>
+{
+    public override string GroupName => MiraLocaleManager.Get("KyraMod.Options.Groups.UniversalModifiers");
+
+    public AmountChanceOption GreenAmount { get; } = new("Green Amount", 0, 0, 5, 1,
+       color: new Color32(0, 255, 0, 255), asset: KyraAssets.GreenIcon,
+       assetName: "KyraMod.Modifiers.Universal.Green", assetScale: 1.45f)
+    {
+        //ChangedEvent = _greenNotif,
+    };
+
+    public AmountChanceOption GreenChance { get; } = new("Green Chance", 50f, 0, 100f, 10f, "#", "#",
+        MiraNumberSuffixes.Percent, color: new Color32(0, 255, 0, 255), asset: KyraAssets.GreenIcon,
+        assetName: "KyraMod.Modifiers.Universal.Green", assetScale: 1.45f)
+    {
+        //ChangedEvent = _greenNotif,
+        Visible = () => OptionGroupSingleton<KyraUniversalModifierOptions>.Instance.GreenAmount > 0
+    };
+    
+    private static Action<float> _greenNotif = x =>
+    {
+        var optAmount = OptionGroupSingleton<KyraUniversalModifierOptions>.Instance.GreenAmount;
+        var opt = OptionGroupSingleton<KyraUniversalModifierOptions>.Instance.GreenChance;
+        RunNotif(opt, optAmount, "KyraMod.Modifiers.Green");
+    };
+
+    private static void RunNotif(AmountChanceOption opt, AmountChanceOption optAmount, string title)
+    {
+        opt.AddSettingsChangeMessage(HudManager.Instance.Notifier,
+            opt.StringName,
+            MiraLocaleManager.Get(title),
+            optAmount.Data.GetValueString(optAmount.Value),
+            opt.Data.GetValueString(opt.Value));
+    }
+    
+
+}

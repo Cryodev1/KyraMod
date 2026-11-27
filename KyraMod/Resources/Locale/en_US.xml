@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+	<string name="KyraMod.Options.Groups.UniversalModifiers">Universal Modifiers</string>
+	<string name="KyraMod.Modifiers.Green">"Green"</string>
+	<string name="KyraMod.Modifiers.Green.TabDescription">"I'm so green"</string>
+	<string name="KyraMod.Modifiers.Green.WikiDescription">"I'm so green"</string>
+	<string name="KyraOptionGreenAmount">Green Amount</string>
+	<string name="KyraOptionGreenChance">Green Chance</string>
+</resources>
